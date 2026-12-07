@@ -1,0 +1,11 @@
+# Python virtual environment (created by setup_ubuntu.sh)
+.venv/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Intermediate files left by tools/tamper_qpdf.sh if it fails midway
+work.qdf.pdf
+work.edited.pdf
+work.fixed.pdf

@@ -1,0 +1,7 @@
+# Specimen PDFs must stay byte-identical (SHA256SUMS): no EOL conversion, no text diff
+*.pdf binary
+
+# Checksum list and shell scripts must keep LF line endings on every platform
+specimens/SHA256SUMS text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
