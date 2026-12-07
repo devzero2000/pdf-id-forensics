@@ -4,6 +4,8 @@ Companion material for the article "When the Metadata Lies: Recovering the Real 
 
 All specimen files are fictional and were created for demonstration purposes.
 
+Article: https://medium.com/@pinto.elia
+
 ## Setup (Ubuntu 26.04 LTS)
 
     sh setup_ubuntu.sh          # apt: qpdf, poppler-utils, exiftool; venv: pikepdf, reportlab, pypdf
@@ -44,8 +46,10 @@ All specimen files are fictional and were created for demonstration purposes.
 
 ## Regenerating the tampered specimens
 
-qpdf and pikepdf write the current clock time into /ID[1], so the tampered
-specimens were produced with a temporarily altered clock. To reproduce them
+qpdf and pikepdf write the current clock time into /ID[1] (hashed together
+with the output filename and the /Info strings, not the page content), so the
+tampered specimens were regenerated under a faked clock set to the instants
+reported in the article. To reproduce them
 without touching the system clock, use `faketime` (apt: faketime) and run from
 `specimens/` (the qpdf output filename is part of the /ID hash):
 
@@ -60,12 +64,16 @@ under faketime (libfaketime 0.9.10, Ubuntu 26.04).
 
 - Both tampered specimens are reproduced byte-for-byte (match SHA256SUMS)
   with the versions listed below.
-- Possibly, with a different pikepdf package the compression may change by a
-  few bytes, and therefore the SHA-256 of the pikepdf specimen, even though
-  /ID and text stay the same.
+- With a different pikepdf build, compression may differ by a few bytes,
+  changing the SHA-256 of the pikepdf specimen even though /ID and text stay
+  the same.
 - `make_specimen.py` fakes its own clock (no faketime needed), but the elapsed
   run time leaks into its dates and /ID, so `specimen_original.pdf` is not
   reproduced byte-for-byte; the committed file is the reference.
 
 Tested on Ubuntu 26.04.1 LTS with qpdf 12.3.2, pdfinfo 26.01.0, exiftool 13.50,
 pikepdf 10.16.0 (libqpdf 12.4.2), ReportLab 5.0.1, pypdf 7.3.0, Python 3.14.4.
+
+## License
+
+See [LICENSE](LICENSE).
